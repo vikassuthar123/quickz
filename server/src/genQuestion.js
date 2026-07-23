@@ -116,7 +116,8 @@ export async function generateQuestions({ topic, difficulty, count }) {
 
     const parsed = extractJson(content);
     const rawQuestions = parsed?.questions;
-    if (!Array.isArray(rawQuestions)) throw new Error('Empty Response JSON ');
+
+    if (!Array.isArray(rawQuestions)) throw new Error('Empty Response ');
 
     const valid = rawQuestions
       .filter(validateQuestion)
@@ -132,15 +133,15 @@ export async function generateQuestions({ topic, difficulty, count }) {
       }));
 
     if (valid.length < count) {
-      console.warn(`[questionGenerator] Only ${valid.length}/${count} valid AI questions — topping up with fallback.`);
       return fillFromFallback(valid, count, topic, difficulty);
     }
 
     return valid;
   } catch (err) {
-    console.error('[questionGenerator] AI generation failed, using fallback questions:', err.message);
+    console.error('error :', err.message);
     return fillFromFallback([], count, topic, difficulty);
   }
+
 }
 
 

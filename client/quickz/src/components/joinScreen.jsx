@@ -88,14 +88,14 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, busy, error }) {
                 placeholder="X7K2P"
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
                 className={`${inputSelectClass} uppercase`}
-                style={{ letterSpacing: '0.15em' }} // Keep this as inline style
+                style={{ letterSpacing: '0.15em' }} 
               />
             </div>
           )}
 
           {mode === 'host' && (
             <>
-              {/* Topic Select */}
+            
               <div className="field">
                 <label htmlFor="topic" className={labelClass}>topic</label>
                 <select id="topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={inputSelectClass}>
