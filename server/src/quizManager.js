@@ -233,6 +233,58 @@ export function submitAnswer({code, socketId, optionIndex})
 {
     const room = getRoom(code);
     if(!room) return { error : 'Room not found'};
-    if(room.status)
+
+    if (room.answers.has(socketId)) return { error: 'Already answered.' };
+  const player = room.players.get(socketId);
+  const q = room.questions[room.currentQuestionIndex];
+  const timeLimitMs = room.settings.questionTimeSec * 1000;
+  const timeTakenMs = Math.min(Date.now() - room.currentQuestionStartTime, timeLimitMs);
+  const correct = optionIndex === q.correctIndex;
+  player.streak = correct ? player.streak + 1 : 0;
+  const gained = getScore({ correct, timeTakenMs, timeLimitMs, streak: player.streak });
+  player.score += gained;
+
+ room.answers.set(socketId, { optionIndex, correct, gained, timeTakenMs });
+
+  const activePlayers = [...room.players.values()].filter((p) => p.connected && !p.isHostOnlySpectator);
+  const allAnswered = activePlayers.every((p) => room.answers.has(p.id));
+
+  return { room, correct, gained, allAnswered };
 }
 
+
+
+export function createRPayload(room) {
+  const q = room.questions[room.currentQuestionIndex];
+  return {
+    index: room.currentQuestionIndex,
+    total: room.questions.length,
+    correctIndex: q.correctIndex,
+    explanation: q.explanation,
+    leaderboard: publicPlayers(room),
+    answers: Object.fromEntries(room.answers)
+  };
+} 
+
+
+export function markQuestionResult(room) {
+  clearRoomTimer(room);
+  room.status = 'question_result';
+}
+
+export function setTimer(room, fn, ms) {
+  clearRoomTimer(room);
+  room.timer = setTimeout(fn, ms);
+}
+
+export function snapshot(room) {
+  return roomSnapshot(room);
+}
+
+export function finalPayload(room) {
+  return { leaderboard: publicPlayers(room) };
+}
+
+
+export const TOPIC_OPTIONS = TOPICS;
+export const DIFFICULTY_OPTIONS = DIFFICULTIES;
