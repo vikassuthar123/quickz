@@ -31,6 +31,7 @@ Rules:
 
 Respond with ONLY a single JSON object (no markdown fences, no commentary, no leading/trailing text) in exactly this shape:
 {"questions":[{"question":"string","codeSnippet":"string (may be empty)","options":["string","string","string","string"],"correctIndex":0,"explanation":"string"}]}`;
+
 }
 
 function validateQuestion(q) {
