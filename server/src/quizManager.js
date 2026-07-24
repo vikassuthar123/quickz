@@ -6,7 +6,7 @@ const config = {
     questionTimeSec: Number(process.env.QUESTION_TIME_SEC) || 20,
     revealDelayMs: Number(process.env.REVEAL_DELAY_MS) || 6000
 };
-import { generateQuestions } from './questionGenerator.js';
+import { generateQuestions } from './genQuestion.js';
 
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -71,11 +71,12 @@ function roomSnapshot(room) {
   };
 }
 
-export function createRoom({ hostSocketId, hostname, settings }) {
+export function createRoom({ hostSocketId, hostName, settings }) {
     var roomCode = genRoomCode();
     const room =
     {
-        roomCode, hostId: hostSocketId,
+        code:roomCode,
+         hostId: hostSocketId,
         status: 'lobby',
         settings:
         {
@@ -106,7 +107,7 @@ export function createRoom({ hostSocketId, hostname, settings }) {
             prevRank: 1
         }
     );
-    rooms.set(code, room);
+    rooms.set(roomCode, room);
     return room;
 }
 
@@ -120,14 +121,14 @@ export function joinRoom({ code, socketId, name }) {
 
     if (room.status != 'lobby') return { error: 'This game already started !, you cant join now' };
 
-    const editedname = (name || '').trim().slice(0, 20) || 'Player';
+    const editedName = (name || '').trim().slice(0, 20) || 'Player';
 
-    const nameTaken = [...room.players.value()].some(p => p.connected && p.name.toLowerCase() === editedname.toLowerCase());
+    const nameTaken = [...room.players.values()].some(p => p.connected && p.name.toLowerCase() === editedName.toLowerCase());
 
     room.players.set(socketId,
         {
             id: socketId,
-            name: nameTaken ? `${trimmedName} (${room.players.size + 1})` : trimmedName,
+            name: nameTaken ? `${editedName} (${room.players.size + 1})` : editedName,
             score: 0,
             streak: 0,
             connected: true,
@@ -137,9 +138,7 @@ export function joinRoom({ code, socketId, name }) {
     );
 
     return { room };
-
 }
-
 
 export function eraseSocket(socketId) {
     for (let room of rooms.values()) {
@@ -153,19 +152,19 @@ export function eraseSocket(socketId) {
             player.connected = false;
         }
 
-        if (room.hostId === socketId) {
-            const newHost = [...room.players.values()].find((p) => !p.connected);
-            if (newHost) {
+        // if (room.hostId === socketId) {
+        //     const newHost = [...room.players.values()].find((p) => !p.connected);
+        //     if (newHost) {
 
-                room.hostId = nextHost.id;
-                nextHost.isHost = true;
-            }
+        //         room.hostId = nextHost?.id;
+        //         nextHost.isHost = true;
+        //     }
 
-        }
+        // }
 
         if ([...room.players.values()].every((p) => !p.connected)) {
             clearRoomTimer(room);
-            room.delete(room.code);
+            // room.delete(room.code);
             return { room: null, code: room.code };
         }
         return { room };
