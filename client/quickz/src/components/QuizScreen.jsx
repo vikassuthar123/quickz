@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import TerminalFrame from './TerminalFrame.jsx';
-import Leaderboard from './Leaderboard.jsx';
+import Leaderboard from './LeaderBoard.jsx';
 
 const KEYS = ['A', 'B', 'C', 'D'];
 
