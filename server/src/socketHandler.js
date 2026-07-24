@@ -13,6 +13,7 @@ import {
     snapshot,
     finalPayload,
     TOPIC_OPTIONS,
+    updateRoomSettings,
     DIFFICULTY_OPTIONS
 } from './quizManager.js';
 
@@ -53,8 +54,8 @@ export function connectSocketHandler(io) {
     io.on('connection', (socket) => {
         socket.emit('quiz:options', { topic: TOPIC_OPTIONS, difficulties: DIFFICULTY_OPTIONS })
 
-        socket.on("host:create_room", ({ name, setting }, ack) => {
-            const room = createRoom({ hostSocketId: socket.id, hostName: name, settings: setting || {} });
+        socket.on("host:create_room", ({ name, settings }, ack) => {
+            const room = createRoom({ hostSocketId: socket.id, hostName: name, settings: settings || {} });
 
             socket.join(room.code);
             ack?.({ ok: true, code: room.code });
@@ -63,6 +64,17 @@ export function connectSocketHandler(io) {
 
 
  });
+
+ 
+        socket.on('host:update_settings', ({ code, settings }, ack) => {
+            const room = updateRoomSettings({ code, settings });
+            if (room) {
+               io.to(room.code).emit('room:update', snapshot(room));
+                ack?.({ ok: true });
+            } else {
+                ack?.({ ok: false, error: 'Room not found or game already started' });
+            }
+        });
 
             socket.on("player:join_room", ({ code, name }, ack) => {
                 const { room, error } = joinRoom({ code, socketId: socket.id, name });
@@ -99,8 +111,31 @@ export function connectSocketHandler(io) {
        
 
 
+        // socket.on('player:submit_answer', ({ code, optionIndex }, ack) => {
+
+
+        //     const result = submitAnswer({ code, socketId: socket.id });
+        //     if (result.error) {
+        //         ack?.({ ok: false, error: result.error });
+        //         return;
+        //     }
+        //     ack?.({ ok: true, correct: result.correct, gained: result.gained });
+
+        //     const room = getRoom(code);
+        //     io.to(room.code).emit('room:update', snapshot(room));
+
+        //     if (result.allAnswered) {
+        //         revealResults(io, room);
+        //     }
+
+        // })
+
+      
+
         socket.on('player:submit_answer', ({ code, optionIndex }, ack) => {
-            const result = submitAnswer({ code, socketId: socket.id });
+            
+            const result = submitAnswer({ code, socketId: socket.id, optionIndex });
+            
             if (result.error) {
                 ack?.({ ok: false, error: result.error });
                 return;
@@ -113,8 +148,7 @@ export function connectSocketHandler(io) {
             if (result.allAnswered) {
                 revealResults(io, room);
             }
-
-        })
+        });
 
         socket.on('host:next_question', ({ code } = {}, ack) => {
             const room = getRoom(code);

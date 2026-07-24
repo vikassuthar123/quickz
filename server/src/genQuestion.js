@@ -1,3 +1,6 @@
+import 'dotenv/config';
+import { fallbackQuestions } from './fallbackQuestions.js';
+
 const config = {
   port: Number(process.env.PORT) || 4000,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
@@ -7,11 +10,9 @@ const config = {
   revealDelayMs: Number(process.env.REVEAL_DELAY_MS) || 6000
 };
 
-
-import { fallbackQuestions } from './fallbackQuestions.js';
+console.log("Checking Groq API Key on startup: ", config.groqApiKey ? " Key Found" : "❌ Key Missing (Check your .env file)");
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
-
 
 function buildPrompt({ topic, difficulty, count }) {
   return `Generate ${count} original, non-repetitive multiple-choice coding quiz questions.
@@ -31,7 +32,6 @@ Rules:
 
 Respond with ONLY a single JSON object (no markdown fences, no commentary, no leading/trailing text) in exactly this shape:
 {"questions":[{"question":"string","codeSnippet":"string (may be empty)","options":["string","string","string","string"],"correctIndex":0,"explanation":"string"}]}`;
-
 }
 
 function validateQuestion(q) {
@@ -51,7 +51,6 @@ function shuffle(arr) {
   }
   return a;
 }
-
 
 function fillFromFallback(existing, count, topic, difficulty) {
   const needed = count - existing.length;
@@ -77,10 +76,9 @@ function extractJson(content) {
   }
 }
 
-
 export async function generateQuestions({ topic, difficulty, count }) {
   if (!config.groqApiKey) {
-    // console.warn('using fallback questions');
+    console.warn(' GROQ_API_KEY is missing! Using fallback questions.');
     return fillFromFallback([], count, topic, difficulty);
   }
 
@@ -113,12 +111,12 @@ export async function generateQuestions({ topic, difficulty, count }) {
 
     const data = await response.json();
     const content = data.choices?.[0]?.message?.content;
-    if (!content) throw new Error('nothing, NO Groq response ');
+    if (!content) throw new Error('Received empty content from Groq');
 
     const parsed = extractJson(content);
     const rawQuestions = parsed?.questions;
 
-    if (!Array.isArray(rawQuestions)) throw new Error('Empty Response ');
+    if (!Array.isArray(rawQuestions)) throw new Error('Response JSON did not contain a valid questions array');
 
     const valid = rawQuestions
       .filter(validateQuestion)
@@ -134,15 +132,13 @@ export async function generateQuestions({ topic, difficulty, count }) {
       }));
 
     if (valid.length < count) {
+      console.warn(`Groq only generated ${valid.length} valid questions. Filling the rest with fallbacks.`);
       return fillFromFallback(valid, count, topic, difficulty);
     }
 
     return valid;
   } catch (err) {
-    console.error('error :', err.message);
+    console.error(' AI Generation Error:', err.message);
     return fillFromFallback([], count, topic, difficulty);
   }
-
 }
-
-

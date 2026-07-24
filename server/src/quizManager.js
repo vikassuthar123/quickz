@@ -114,6 +114,13 @@ export function createRoom({ hostSocketId, hostName, settings }) {
 export function getRoom(code) {
     return rooms.get((code || '').toUpperCase());
 }
+export function updateRoomSettings({ code, settings }) {
+    const room = getRoom(code);
+    if (room && room.status === 'lobby') {
+        room.settings = { ...room.settings, ...settings };
+    }
+    return room;
+}
 
 export function joinRoom({ code, socketId, name }) {
     const room = getRoom(code);

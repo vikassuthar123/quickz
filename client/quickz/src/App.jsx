@@ -75,6 +75,15 @@ const handleCreateRoom = useCallback(({ name, settings }) => {
     });
   }, []);
 
+  const handleUpdateSettings = (newSettings) => {
+    if (socket && roomState) {
+      socket.emit('host:update_settings', { 
+        code: roomState.code, 
+        settings: newSettings 
+      });
+    }
+  };
+
   const handleJoinRoom = useCallback (({name,code}) => {
     setLoading(true);
     setError('');
@@ -119,7 +128,7 @@ const handleCreateRoom = useCallback(({ name, settings }) => {
         finalLeaderboard={finalLeaderboard}
         selfId={selfId}
         isHost={isHost}
-        onPlayAgain={handlePlayAgain}
+      
         roomState={roomState}
       />
     );
@@ -136,33 +145,34 @@ screen = (
       />
     );
   } else {
-    screen = <Lobby roomState={roomState} selfId={selfId} isHost={isHost} onStart={handleStart} starting={starting} />;
+    screen = <Lobby roomState={roomState} selfId={selfId} isHost={isHost} onUpdateSettings={handleUpdateSettings} onStart={handleStart} starting={starting} />;
   }
 
- return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-300 font-mono flex flex-col items-center p-4 md:p-8">
+return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 text-slate-800 font-sans antialiased flex flex-col items-center p-4 md:p-8 selection:bg-indigo-100">
       
-      <div className="w-full max-w-3xl flex justify-between items-end mb-8 border-b border-zinc-800 pb-4">
-        <div className="text-3xl font-bold text-zinc-100 tracking-tight">
+      <div className="w-full max-w-3xl flex justify-between items-center ">
+        
+        <div className="text-4xl md:text-5xl font-black tracking-tighter bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent drop-shadow-sm">
           QUICKZ
-           </div>
-        <div className={`text-sm mb-1 ${connected ? 'text-green-400' : 'text-amber-400 animate-pulse'}`}>
-          {connected ? 'connected' : 'reconnecting…'}
         </div>
+        
+        
+
       </div>
       
       <div className="w-full max-w-3xl flex-1 flex flex-col">
+        
         {roomState && error && !loading && (
-          <div className="bg-red-950/50 border border-red-700 text-red-300 p-4 rounded-md mb-8 text-sm shadow-inner">
-            error: {error}
+          <div className="bg-rose-50 border-l-4 border-rose-500 text-rose-800 p-4 rounded-r-xl mb-8 text-sm shadow-sm flex items-center gap-3 font-medium animate-fade-in">
+            <span className="font-extrabold flex items-center justify-center bg-rose-200 rounded-full w-6 h-6 text-rose-700">!</span>
+            {error}
           </div>
         )}
         
         {screen}
         
-        
       </div>
-
     </div>
   );
 }
