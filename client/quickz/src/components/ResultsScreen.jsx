@@ -49,11 +49,11 @@ function PodiumSlot({ player, rank, highlight }) {
     height = "h-40";
     rankTextColors = "text-yellow-600";
   } else if (rank === 2) {
-    colors = "border-slate-400 text-slate-800 bg-gradient-to-t from-slate-200 to-slate-50 shadow-sm";
+    colors = "border-slate-400 text-slate-800 bg-slate-200  shadow-sm";
     height = "h-32";
     rankTextColors = "text-slate-500";
   } else if (rank === 3) {
-    colors = "border-amber-500 text-amber-900 bg-gradient-to-t from-amber-200 to-amber-50 shadow-sm";
+    colors = "border-amber-500 text-amber-900 bg-amber-200 shadow-sm";
     height = "h-24";
     rankTextColors = "text-amber-700";
   }
