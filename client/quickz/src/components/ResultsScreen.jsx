@@ -31,24 +31,7 @@ export default function ResultsScreen({ finalLeaderboard, selfId, isHost, roomSt
           </div>
         )}
 
-        {/* <div className="mt-8 w-full max-w-2xl border-t border-slate-200 pt-8">
-          {isHost ? (
-            <button 
-              className="w-full text-center px-8 py-4 rounded-md transition-all duration-200 flex items-center justify-center text-lg font-bold shadow-md bg-indigo-600 hover:bg-indigo-700 text-white hover:shadow-lg hover:-translate-y-0.5" 
-              onClick={onPlayAgain}
-            >
-              Play Again
-            </button>
-          ) : (
-            <div className="text-center text-slate-500 font-medium py-4 bg-slate-50 rounded-md border border-slate-200 flex items-center justify-center gap-3 shadow-inner">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
-              </span>
-              Waiting for host to start a new game...
-            </div>
-          )}
-        </div> */}
+       
       </div>
     </TerminalFrame>
   );

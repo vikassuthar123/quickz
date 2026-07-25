@@ -5,8 +5,7 @@ import ResultsScreen from './components/ResultsScreen';
 import QuizScreen from './components/QuizScreen';
 import Lobby from './components/Lobby';
 
-const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:4000';
-
+const SERVER_URL = import.meta.env.VITE_SERVER_URL || `http://${window.location.hostname}:4000`;
 const socket = io(SERVER_URL, {
   autoConnect: true,
   transports: ['websocket', 'polling']
@@ -149,7 +148,7 @@ screen = (
   }
 
 return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 text-slate-800 font-sans antialiased flex flex-col items-center p-4 md:p-8 selection:bg-indigo-100">
+    <div className="overflow-hidden min-h-[90vh] bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 text-slate-800 font-sans antialiased flex flex-col items-center p-4 md:p-8 selection:bg-indigo-100">
       
       <div className="w-full max-w-3xl flex justify-between items-center ">
         

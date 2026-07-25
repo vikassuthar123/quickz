@@ -1,4 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
+import hljs from 'highlight.js';
+import 'highlight.js/styles/atom-one-dark.css';
 import TerminalFrame from './TerminalFrame.jsx';
 import Leaderboard from './LeaderBoard.jsx';
 
@@ -8,6 +10,7 @@ export default function QuizScreen({ question, result, roomState, selfId, isHost
   const [selected, setSelected] = useState(null);
   const [timeLeft, setTimeLeft] = useState(0);
   const timerRef = useRef(null);
+  const codeRef = useRef(null);
 
   useEffect(() => {
     setSelected(null);
@@ -27,6 +30,13 @@ export default function QuizScreen({ question, result, roomState, selfId, isHost
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, [question, result]);
+
+  useEffect(() => {
+    if (question?.codeSnippet && codeRef.current) {
+      delete codeRef.current.dataset.highlighted;
+      hljs.highlightElement(codeRef.current);
+    }
+  }, [question?.codeSnippet]);
 
   if (!question) {
     return <div className="p-8 text-center text-slate-500 animate-pulse font-medium">Loading...</div>;
@@ -63,10 +73,9 @@ export default function QuizScreen({ question, result, roomState, selfId, isHost
   };
 
   return (
-    <TerminalFrame title={`~/room/${roomState.code}/q-${question.index + 1}`}>
+    <TerminalFrame title={`Q. ${question.index + 1}`}>
       <div className="bg-white rounded-b-md shadow-xl border-x border-b border-slate-200 overflow-hidden flex flex-col">
         
-        {/* Header Metadata */}
         <div className="flex justify-between items-center p-6 border-b border-slate-100 bg-slate-50/50">
           <span className="font-semibold text-slate-600 tracking-wide">
             Question {question.index + 1} <span className="text-slate-400 font-normal">/ {question.total}</span>
@@ -76,7 +85,6 @@ export default function QuizScreen({ question, result, roomState, selfId, isHost
           </span>
         </div>
 
-    
         {!result && (
           <div className="w-full h-1.5 bg-slate-100">
             <div 
@@ -95,7 +103,9 @@ export default function QuizScreen({ question, result, roomState, selfId, isHost
             {question.codeSnippet && (
               <div className="bg-slate-900 rounded-lg p-5 shadow-inner overflow-x-auto border border-slate-700">
                 <pre className="text-slate-50 font-mono text-sm leading-relaxed">
-                  <code>{question.codeSnippet}</code>
+                  <code ref={codeRef}>
+                    {question.codeSnippet}
+                  </code>
                 </pre>
               </div>
             )}
@@ -117,7 +127,6 @@ export default function QuizScreen({ question, result, roomState, selfId, isHost
             ))}
           </div>
 
-       
           {selected !== null && !result && (
             <div className="flex items-center justify-center gap-3 text-indigo-600 font-medium p-4 bg-indigo-50/50 rounded-lg animate-pulse border border-indigo-100/50">
               <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
@@ -128,7 +137,6 @@ export default function QuizScreen({ question, result, roomState, selfId, isHost
             </div>
           )}
 
-          
           {result && (
             <div className="mt-4 space-y-8 animate-fade-in">
               <div className={`p-6 rounded-lg border flex flex-col gap-2 shadow-sm ${

@@ -2,7 +2,7 @@ import TerminalFrame from './TerminalFrame.jsx';
 
 const TOPICS = ['JavaScript', 'Python', 'Data Structures & Algorithms', 'Web Development', 'SQL & Databases', 'General Programming'];
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
-const QUESTION_COUNTS = [5, 8, 10, 12, 15];
+const QUESTION_COUNTS = [3,5, 8, 10, 12, 15];
 const TIME_OPTIONS = [10, 15, 20, 30, 45];
 
 export default function Lobby({ roomState, selfId, isHost, onStart, starting, onUpdateSettings }) {
@@ -34,12 +34,10 @@ export default function Lobby({ roomState, selfId, isHost, onStart, starting, on
           </div>
         </div>
 
-        {/* Quiz Meta Settings */}
         {isHost ? (
           <div className="mb-10 space-y-6 bg-slate-50 p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm animate-fade-in">
             <div className="text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">Configure Game Settings</div>
             
-            {/* Topic Grid */}
             <div className="flex flex-wrap gap-2.5">
               {TOPICS.map(t => (
                 <button key={t} onClick={() => handleSettingChange('topic', t)} className={getSelectorStyle(settings.topic === t)}>
@@ -48,7 +46,6 @@ export default function Lobby({ roomState, selfId, isHost, onStart, starting, on
               ))}
             </div>
 
-            {/* Difficulty, Question Count, and Time Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-slate-200">
               <div className="flex flex-wrap gap-2.5">
                 {DIFFICULTIES.map(d => (
@@ -107,7 +104,6 @@ export default function Lobby({ roomState, selfId, isHost, onStart, starting, on
             </div>
           ))}
           
-          {/* Empty State */}
           {players.length === 0 && (
             <div className="text-slate-400 italic text-center mt-6 font-medium animate-pulse">
               Waiting for players to join...
@@ -115,7 +111,6 @@ export default function Lobby({ roomState, selfId, isHost, onStart, starting, on
           )}
         </div>
 
-        {/* Actions */}
         <div className="mt-auto">
           {isHost ? (
             <button 

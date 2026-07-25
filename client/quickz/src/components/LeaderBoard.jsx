@@ -27,14 +27,12 @@ export default function Leaderboard({ players, selfId, showDelta = true }) {
             className={`flex items-center px-4 py-3 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors ${rowBg}`} 
             key={p.id}
           >
-            {/* Rank Badge */}
-            <div className="w-12 flex justify-start mr-2">
+           <div className="w-12 flex justify-start mr-2">
                <span className={`flex items-center justify-center w-8 h-8 rounded-full ${rankBg} ${rankStyle}`}>
                  {p.rank}
                </span>
             </div>
             
-            {/* Player Info */}
             <div className="flex-1 flex items-center gap-2 overflow-hidden pr-2">
               <span className={`truncate text-base ${isMe ? 'text-indigo-700 font-bold' : 'text-slate-700 font-medium'}`}>
                 {p.name} {isMe && <span className="text-xs font-normal text-indigo-400 ml-2">(You)</span>}
@@ -49,7 +47,7 @@ export default function Leaderboard({ players, selfId, showDelta = true }) {
               
               {p.streak >= 2 && (
                 <span className="flex-shrink-0 bg-orange-100 text-orange-600 border border-orange-200 px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap shadow-sm">
-                  🔥 {p.streak}
+                  stk: {p.streak}
                 </span>
               )}
             </div>
@@ -67,7 +65,7 @@ export default function Leaderboard({ players, selfId, showDelta = true }) {
               </div>
             )}
 
-            {/* Score */}
+           
             <span className="text-right w-20 text-indigo-600 font-bold text-base">
               {p.score}
             </span>

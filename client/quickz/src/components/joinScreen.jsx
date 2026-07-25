@@ -3,7 +3,7 @@ import TerminalFrame from './TerminalFrame.jsx';
 
 const TOPICS = ['JavaScript', 'Python', 'Data Structures & Algorithms', 'Web Development', 'SQL & Databases', 'General Programming'];
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
-const QUESTION_COUNTS = [5, 8, 10, 12, 15];
+const QUESTION_COUNTS = [3,5, 8, 10, 12, 15];
 const TIME_OPTIONS = [10, 15, 20, 30, 45];
 
 export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error }) {
@@ -37,21 +37,18 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
   const labelClass = "block text-sm font-bold text-slate-700 mb-2 tracking-wide uppercase text-xs";
   const inputClass = "w-full bg-slate-50 border-2 border-slate-200 text-slate-900 p-3.5 rounded-xl focus:bg-white focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all duration-300 shadow-sm text-lg font-medium";
   
-  // Highly interactive, gamified button styles
   const getSelectorStyle = (isActive) => {
     return `px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 active:scale-95 border-2 ${
       isActive 
-        ? 'bg-blue-700 from-indigo-500 to-violet-500 border-transparent text-white shadow-lg shadow-indigo-500/30' 
+        ? 'bg-blue-700 from-indigo-500 to-violet-500 border-transparent text-white  shadow-indigo-500/30' 
         : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 hover:shadow-sm'
     }`;
   };
 
   return (
     <TerminalFrame title="New Quiz Setup">
-      {/* font-sans antialiased removes the monospace look and makes text buttery smooth */}
       <div className="p-6 md:p-10 bg-white rounded-b-md shadow-2xl border-x border-b border-slate-200 text-slate-800 font-sans antialiased">
         
-        {/* Modern Pill-Shaped Navigation Tabs */}
         <div className="flex p-1 bg-slate-100 rounded-xl mb-10 w-full md:w-fit shadow-inner border border-slate-200">
           <button 
             type="button" 
@@ -77,7 +74,6 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
           </button>
         </div>
 
-        {/* Error Banner with softer design */}
         {error && (
           <div className="bg-rose-50 border-l-4 border-rose-500 text-rose-800 p-4 rounded-r-xl mb-8 text-sm shadow-sm flex items-center gap-3 font-medium">
             <span className="font-extrabold flex items-center justify-center bg-rose-200 rounded-full w-6 h-6 text-rose-700">!</span> 
@@ -87,7 +83,6 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
 
         <form onSubmit={handleSubmit} className="space-y-10">
           
-          {/* Name Input */}
           <div className="field group animate-fade-in">
             <label htmlFor="name" className={labelClass}>Your Player Name</label>
             <input
@@ -102,7 +97,6 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
             />
           </div>
 
-          {/* Room Code Input */}
           {mode === 'join' && (
             <div className="field group animate-fade-in">
               <label htmlFor="code" className={labelClass}>Room Code</label>
@@ -118,12 +112,9 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
             </div>
           )}
 
-          {/* Game Settings (ONLY visible in host mode) */}
           {mode === 'host' && (
             <div className="space-y-8 animate-fade-in bg-slate-50/50 p-6 md:p-8 rounded-2xl border border-slate-100">
-              
-              {/* Topic Selector */}
-              <div className="field">
+               <div className="field">
                 <label className={labelClass}>Select Topic</label>
                 <div className="flex flex-wrap gap-2.5">
                   {TOPICS.map((t) => (
@@ -139,7 +130,6 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
                 </div>
               </div>
 
-              {/* Difficulty Selector */}
               <div className="field">
                 <label className={labelClass}>Difficulty Level</label>
                 <div className="flex flex-wrap gap-2.5">
@@ -157,7 +147,6 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Number of Questions */}
                 <div className="field">
                   <label className={labelClass}>Question Count</label>
                   <div className="flex flex-wrap gap-2.5">
@@ -174,8 +163,7 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
                   </div>
                 </div>
 
-                {/* Time Per Question */}
-                <div className="field">
+               <div className="field">
                   <label className={labelClass}>Seconds Per Question</label>
                   <div className="flex flex-wrap gap-2.5">
                     {TIME_OPTIONS.map((n) => (
@@ -194,12 +182,11 @@ export default function JoinScreen({ onCreateRoom, onJoinRoom, loading, error })
             </div>
           )}
 
-          {/* Submit Button */}
           <div className="pt-2">
             <button 
               type="submit" 
               disabled={loading}
-              className={`w-full text-center px-8 py-4.5 rounded-xl transition-all duration-300 flex items-center justify-center text-xl font-black shadow-lg active:scale-[0.98] ${
+              className={`w-full text-center px-8 py-4.5 rounded-xl transition-all duration-300 flex items-center justify-center text-xl font-black  active:scale-[0.98] ${
                 loading 
                   ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none' 
                   : 'bg-blue-700 from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1'
