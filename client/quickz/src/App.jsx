@@ -5,7 +5,7 @@ import ResultsScreen from './components/ResultsScreen';
 import QuizScreen from './components/QuizScreen';
 import Lobby from './components/Lobby';
 
-const SERVER_URL = import.meta.env.VITE_SERVER_URL || `http://${window.location.hostname}:4000`;
+const SERVER_URL = import.meta.env.VITE_SERVER_URL || ``;
 const socket = io(SERVER_URL, {
   autoConnect: true,
   transports: ['websocket', 'polling']

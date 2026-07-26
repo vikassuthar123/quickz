@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import TerminalFrame from './TerminalFrame.jsx'; 
 
-const TOPICS = ['JavaScript', 'Python', 'Data Structures & Algorithms', 'Web Development', 'SQL & Databases', 'General Programming'];
+const TOPICS = ['JavaScript','c language', 'Python', 'Data Structures & Algorithms', 'Web Development', 'SQL & Databases', 'General Programming'];
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
 const QUESTION_COUNTS = [3,5, 8, 10, 12, 15];
 const TIME_OPTIONS = [10, 15, 20, 30, 45];
